@@ -1,4 +1,23 @@
-Use cWebResourceManager.pkg
+﻿Use cWebResourceManager.pkg
 
 Object oWebResourceManager is a cWebResourceManager
+
+    Procedure End_Construct_Object
+        Handle hoWorkspace
+        String sRuta
+
+        Forward Send End_Construct_Object
+
+        Get phoWorkspace of ghoApplication to hoWorkspace
+        Get psHome of hoWorkspace to sRuta
+
+        If (Right(sRuta, 1) <> "\") Begin
+            Move (sRuta + "\") to sRuta
+        End
+
+        Send RegisterUploadFolder (sRuta + "aBLANCO")
+        Send RegisterUploadFolder (sRuta + "aNEGRO")
+
+    End_Procedure
+
 End_Object
